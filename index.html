@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AGC拍摄从入门到高手 · 保姆级学习路径与实操流程</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1f2328;--muted:#5f6672;--line:#e3e6ea;--blue:#185fa5;--blue-bg:#e6f1fb;--teal:#0f6e56;--teal-bg:#e1f5ee;--amber:#854f0b;--amber-bg:#faeeda;--red:#a32d2d;--red-bg:#fcebeb;--radius:12px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-size:15px;line-height:1.7}
+.wrap{max-width:1080px;margin:0 auto;padding:24px 16px 80px}
+header.hero{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px 30px;margin-bottom:20px}
+h1{font-size:27px;margin:0 0 8px;line-height:1.35;font-weight:600}
+h2{font-size:21px;margin:0 0 14px;font-weight:600;border-left:4px solid var(--blue);padding-left:10px}
+h3{font-size:17px;margin:22px 0 10px;font-weight:600;color:#253858}
+h4{font-size:15px;margin:14px 0 8px;font-weight:600;color:#2f3b4c}
+p{margin:8px 0}
+.sub{color:var(--muted);font-size:14px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.meta span{background:#f1f3f6;border-radius:20px;padding:4px 12px;font-size:12px;color:var(--muted)}
+nav.toc{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.96);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-bottom:20px;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px}
+nav.toc a{color:var(--blue);text-decoration:none}
+section{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px 28px;margin-bottom:20px}
+.stage{border-top:5px solid var(--blue)}
+.stage.s2{border-top-color:var(--teal)}
+.stage.s3{border-top-color:var(--amber)}
+.badge{display:inline-block;padding:2px 9px;border-radius:6px;font-size:12px;font-weight:500;margin-right:6px}
+.b-blue{background:var(--blue-bg);color:var(--blue)}
+.b-teal{background:var(--teal-bg);color:var(--teal)}
+.b-amber{background:var(--amber-bg);color:var(--amber)}
+.b-red{background:var(--red-bg);color:var(--red)}
+.src{display:inline-block;font-size:11px;color:#6b7280;background:#f3f4f6;border-radius:4px;padding:0 5px;margin-left:4px;white-space:nowrap;font-weight:400}
+table{width:100%;border-collapse:collapse;margin:12px 0 18px;font-size:13.5px}
+th,td{border:1px solid var(--line);padding:9px 11px;vertical-align:top;text-align:left}
+th{background:#f7f9fb;font-weight:600;color:#2f3b4c}
+tbody tr:nth-child(even){background:#fcfcfd}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+ol,ul{margin:8px 0 14px;padding-left:22px}
+li{margin:5px 0}
+.steps{counter-reset:s;list-style:none;padding-left:0}
+.steps li{position:relative;padding:10px 12px 10px 46px;margin:8px 0;border:1px solid var(--line);border-radius:9px;background:#fcfdfe}
+.steps li:before{counter-increment:s;content:counter(s);position:absolute;left:12px;top:10px;width:24px;height:24px;border-radius:50%;background:var(--blue);color:#fff;text-align:center;line-height:24px;font-size:12px;font-weight:600}
+.s2 .steps li:before{background:var(--teal)}
+.s3 .steps li:before{background:var(--amber)}
+.check{list-style:none;padding-left:0}
+.check li{padding:5px 0 5px 28px;position:relative;border-bottom:1px dashed var(--line)}
+.check li:before{content:"";position:absolute;left:2px;top:10px;width:14px;height:14px;border:1.5px solid #9ca3af;border-radius:3px}
+.warn{background:var(--red-bg);border:1px solid #f3c2c2;border-radius:9px;padding:12px 16px;margin:14px 0;font-size:14px}
+.tip{background:var(--teal-bg);border:1px solid #b7e4d3;border-radius:9px;padding:12px 16px;margin:14px 0;font-size:14px}
+.note{background:var(--amber-bg);border:1px solid #f0d9a8;border-radius:9px;padding:12px 16px;margin:14px 0;font-size:14px}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:14px 0}
+.kpi div{border:1px solid var(--line);border-radius:9px;padding:12px 14px;background:#fcfdfe}
+.kpi b{display:block;font-size:20px;color:var(--blue);font-weight:600}
+.kpi span{font-size:12.5px;color:var(--muted)}
+figure{margin:16px 0;padding:14px;background:#fbfcfe;border:1px solid var(--line);border-radius:10px}
+figure svg{width:100%;height:auto;display:block}
+figcaption{font-size:12.5px;color:var(--muted);margin-top:8px;text-align:center}
+code{background:#f3f4f6;border-radius:4px;padding:1px 5px;font-size:13px;color:#374151}
+footer{color:var(--muted);font-size:12.5px;text-align:center;padding:10px 0 30px}
+@media(max-width:640px){.wrap{padding:12px 10px 60px}header.hero{padding:20px 18px}section{padding:18px 16px}h1{font-size:22px}h2{font-size:18px}nav.toc{font-size:12px;padding:8px 10px}table{font-size:12.5px}th,td{padding:7px 8px}figure{padding:8px}}
+@media print{nav.toc{display:none}body{background:#fff}section,header.hero{border:none;padding:0;margin-bottom:24px}}
+#floating-watermark{position:fixed;inset:0;z-index:9999;pointer-events:none;overflow:hidden;opacity:.1}
+#floating-watermark svg{display:block;width:100%;height:100%}
+</style>
+</head>
+<body>
+<div id="floating-watermark" aria-hidden="true">
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+<defs><pattern id="watermark-pattern" width="340" height="220" patternUnits="userSpaceOnUse"><text x="18" y="125" transform="rotate(-24 170 110)" fill="#4b5563" font-family="Arial, Microsoft YaHei, sans-serif" font-size="21" font-weight="500">薄金升18953236586</text></pattern></defs>
+<rect width="100%" height="100%" fill="url(#watermark-pattern)"/>
+</svg>
+</div>
+<div class="wrap">
+<header class="hero">
+<h1>AGC拍摄从入门到高手</h1>
+<p class="sub">保姆级学习路径与实操流程 · 三阶段 · 可照做 · 每步标注来源 · 含可视化图解</p>
+<div class="meta">
+<span>适用：贝壳 / 链家经纪人 AGC 短视频</span>
+<span>编制日期：2026-12-03（PDF 逐段比对修订版）</span>
+<span>材料：AGC视频你需要知道的那些事儿.pdf（21页）+ AGC榜单 + IMA 知识库13门课程</span>
+</div>
+<div class="note">
+<strong>取证说明（已修订）：</strong>本稿已直接读取用户提供的 PDF 全文（21 页，含§一–§十三 + 卷首「严守底线」重要提示 + 2026 新增 A/B 类敏感词库），逐段比对后补齐：短视频引流数据、8 类/7 类章节完整清单、敏感词完整词库、等级发布次数三条规则、7 月激励金额表、官方 8 堂课进阶路径、重复视频处罚细则。企业微信在线文档链接仍需企业身份登录，PDF 即其下载版本，故以 PDF 为第一来源。所有规则以贝壳平台最新官方口径为准。
+</div>
+</header>
+
+<nav class="toc">
+<a href="#overview">总览</a><a href="#rules">红线速查</a><a href="#s1">入门</a><a href="#s2">进阶</a><a href="#s3">高手</a><a href="#publish">发布SOP</a><a href="#data">数据基准</a><a href="#course">进阶课程</a><a href="#source">来源索引</a>
+</nav>
+
+<section id="overview">
+<h2>0 · 总览：三阶段路线图与通关标准</h2>
+<p class="sub">阶段划分依据：榜单 1000 名经纪人实测分层 + 课程中「三个月基础、半年门槛」的经验判断。目标是「量—质—转化」依次过关，而不是一上来追爆款。</p>
+
+<figure>
+<svg viewBox="0 0 980 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="AGC拍摄三阶段进阶路线图">
+<defs><marker id="ar" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 Z" fill="#9aa4b2"/></marker></defs>
+<rect x="8" y="30" width="292" height="150" rx="12" fill="#e6f1fb" stroke="#185fa5" stroke-width="2"/>
+<text x="154" y="58" text-anchor="middle" font-size="17" font-weight="700" fill="#185fa5">入门 · 0–4 周</text>
+<text x="154" y="84" text-anchor="middle" font-size="13.5" fill="#1f2328">从 0 到稳定出片</text>
+<text x="154" y="110" text-anchor="middle" font-size="12.5" fill="#5f6672">规则 · 设备 · 三类结构</text>
+<text x="154" y="132" text-anchor="middle" font-size="12.5" fill="#5f6672">拍摄底线 · 发布绑定</text>
+<text x="154" y="158" text-anchor="middle" font-size="12.5" font-weight="600" fill="#185fa5">通关：上线≥10 条</text>
+<line x1="304" y1="105" x2="336" y2="105" stroke="#9aa4b2" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="344" y="30" width="292" height="150" rx="12" fill="#e1f5ee" stroke="#0f6e56" stroke-width="2"/>
+<text x="490" y="58" text-anchor="middle" font-size="17" font-weight="700" fill="#0f6e56">进阶 · 1–3 月</text>
+<text x="490" y="84" text-anchor="middle" font-size="13.5" fill="#1f2328">从合格到精品</text>
+<text x="490" y="110" text-anchor="middle" font-size="12.5" fill="#5f6672">选题双引擎 · 卖点提炼</text>
+<text x="490" y="132" text-anchor="middle" font-size="12.5" fill="#5f6672">三段式 · 运镜 · 剪映三技巧</text>
+<text x="490" y="158" text-anchor="middle" font-size="12.5" font-weight="600" fill="#0f6e56">通关：精品率&gt;0</text>
+<line x1="640" y1="105" x2="672" y2="105" stroke="#9aa4b2" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="680" y="30" width="292" height="150" rx="12" fill="#faeeda" stroke="#854f0b" stroke-width="2"/>
+<text x="826" y="58" text-anchor="middle" font-size="17" font-weight="700" fill="#854f0b">高手 · 3–6 月+</text>
+<text x="826" y="84" text-anchor="middle" font-size="13.5" fill="#1f2328">从精品到稳定成交</text>
+<text x="826" y="110" text-anchor="middle" font-size="12.5" fill="#5f6672">等级保级 · 展位运营</text>
+<text x="826" y="132" text-anchor="middle" font-size="12.5" fill="#5f6672">商机转化 · 团队复制</text>
+<text x="826" y="158" text-anchor="middle" font-size="12.5" font-weight="600" fill="#854f0b">通关：稳定成交</text>
+<text x="490" y="203" text-anchor="middle" font-size="12" fill="#6b7280">量 → 质 → 转化：先用「量」建手感与商机基数，再用「精品率」提转化，最后用等级与展位放大效率</text>
+</svg>
+<figcaption>图 1 · 三阶段进阶路线（依据榜单分层与课程经验判断绘制）<span class="src">[T1-1000行统计]</span><span class="src">[C01-04]</span></figcaption>
+</figure>
+
+<div class="tw"><table>
+<thead><tr><th style="width:13%">阶段</th><th style="width:17%">周期与目标</th><th>必须掌握的核心能力</th><th style="width:22%">通关标准（可量化）</th></tr></thead>
+<tbody>
+<tr><td><span class="badge b-blue">入门</span></td><td>0–4 周<br>从 0 到稳定出片</td><td>平台规则、设备三件套、三类视频结构、拍摄底线、发布与绑定</td><td>上线 ≥10 条；无硬伤驳回；优选率 ≥70%；完成第一条合格视频 <span class="src">[T1-表头]</span><span class="src">[D1-§五]</span></td></tr>
+<tr><td><span class="badge b-teal">进阶</span></td><td>1–3 个月<br>从合格到精品</td><td>选题双引擎、卖点提炼、三段式脚本、运镜与光线、剪映三技巧、数据复盘</td><td>上线 50–100 条；精品率 &gt;0；出现有效商机；优选创作者门槛（累计≥10 条、当月≥3 条）<span class="src">[D1-§九]</span><span class="src">[T1-统计]</span></td></tr>
+<tr><td><span class="badge b-amber">高手</span></td><td>3–6 个月以上<br>从精品到稳定成交</td><td>金牌保级、展位排序运营、客户转化 SOP、人设与反同质化、团队复制</td><td>月 ≥30 条高质量输出；精品率 ≥60% 组成交率 57.1%；3 个月见商机、半年见成交 <span class="src">[T1-统计]</span><span class="src">[C01-04]</span></td></tr>
+</tbody></table></div>
+<div class="kpi">
+<div><b>27% / 37%</b><span>成交/咨询客户中近30天看过AGC（2024.10青岛）</span></div>
+<div><b>32,645 条</b><span>榜单 1000 人上线视频总量</span></div>
+<div><b>2,708 条</b><span>精品视频总量（占比约 8.3%）</span></div>
+<div><b>0% → 34.3%</b><span>上线 0 条 vs ≥201 条的成交人数占比</span></div>
+<div><b>57.1% vs 11.8%</b><span>精品率≥60% 组 vs 精品率=0 组成交率</span></div>
+</div>
+<div class="tip"><strong>关键判断：</strong>官方数据已验证 AGC 的商业价值——2024 年 10 月青岛成交客户中 27%、咨询客户中 37% 在近 30 天看过 AGC；榜单数据进一步表明「量」决定商机基数，「精品率」与转化强相关。因此入门先冲量建立手感，进阶立刻把精品率提上来，高手阶段用等级与展位排序放大效率。<span class="src">[D1-§一]</span><span class="src">[T1-1000行统计]</span></div>
+</section>
+
+<section id="rules">
+<h2>0.1 · 全流程红线速查（任何阶段都先看这一页）</h2>
+<h3>一票驳回的硬伤</h3>
+<ul>
+<li><strong>隐私与精准位置：</strong>不得出现楼栋号（8号楼/B栋）、数字楼层（7层/次顶层/次次顶层）、单元号（2单元）、门牌号（1001室/502房）。画面、语音、字幕、文案任一形式出现即驳回。<span class="src">[D1-卷首-重要提示]</span></li>
+<li><strong>市场言论：</strong>禁止「原价XX万现仅售XX万」「之前卖…现在只卖…」对比结构；禁用降/赔/跌/亏/钜惠/优惠/特价/立减及无数据支撑的悲观论断。平台对已上线视频回溯审查，违规内容下线。<span class="src">[D1-卷首-严禁误导性市场言论]</span></li>
+<li><strong>基础底线：</strong>抖动、过曝、模糊、偏色、黑屏 &gt;3s、横竖屏混剪、无字幕、声画不同步、衣着脏乱或过暴露，均不予通过。<span class="src">[D1-§五-基础底线]</span></li>
+<li><strong>原创与展位：</strong>严重查重、同一视频跨项目滥用、上传他人视频、混剪他人视频，重复超 10 次首次关黑 1 个月、二次永久关黑。<span class="src">[D1-§七-重复视频违规]</span></li>
+</ul>
+
+<figure>
+<svg viewBox="0 0 980 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="2026年最新敏感词库A类红线词与B类唱衰焦虑词">
+<rect x="8" y="10" width="964" height="340" rx="12" fill="#fbfcfe" stroke="#e3e6ea"/>
+<text x="490" y="38" text-anchor="middle" font-size="17" font-weight="700" fill="#1f2328">2026 新增敏感词库 · 说错即驳回</text>
+<rect x="24" y="55" width="462" height="278" rx="10" fill="#fcebeb" stroke="#a32d2d" stroke-width="2"/>
+<text x="255" y="84" text-anchor="middle" font-size="16" font-weight="700" fill="#a32d2d">A 类 · 红线词（明确禁止）</text>
+<text x="48" y="116" font-size="13" font-weight="600" fill="#a32d2d">核心词</text>
+<text x="48" y="140" font-size="13" fill="#1f2328">降价 · 议价 · 砍价 · 议价率 · 降价幅度</text>
+<text x="48" y="174" font-size="13" font-weight="600" fill="#a32d2d">强变体</text>
+<text x="48" y="198" font-size="13" fill="#1f2328">急降 · 直降 · 狂降 · 骤降 · 巨降 · 暴降</text>
+<text x="48" y="234" font-size="12.5" font-weight="600" fill="#a32d2d">通用禁令</text>
+<text x="48" y="258" font-size="12.5" fill="#5f6672">不用夸大极限词 · 不涉政涉军</text>
+<text x="48" y="280" font-size="12.5" fill="#5f6672">不用字母/谐音替代敏感词</text>
+<text x="48" y="302" font-size="12.5" fill="#5f6672">不承诺学区学位 · 不提赠送落户</text>
+<text x="48" y="324" font-size="12.5" fill="#5f6672">不宣传不限购/投资/升值</text>
+<rect x="498" y="55" width="462" height="278" rx="10" fill="#faeeda" stroke="#854f0b" stroke-width="2"/>
+<text x="729" y="84" text-anchor="middle" font-size="16" font-weight="700" fill="#854f0b">B 类 · 唱衰与焦虑词</text>
+<text x="522" y="116" font-size="13" font-weight="600" fill="#854f0b">市场崩坏类</text>
+<text x="522" y="140" font-size="13" fill="#1f2328">暴跌 · 崩盘 · 跳水 · 寒冬 · 救市 · 烂尾 · 鬼城 · 萧条</text>
+<text x="522" y="174" font-size="13" font-weight="600" fill="#854f0b">价格极低类</text>
+<text x="522" y="198" font-size="13" fill="#1f2328">腰斩 · 白菜价 · 骨折价 · 地板价 · 破发</text>
+<text x="522" y="232" font-size="13" font-weight="600" fill="#854f0b">恐慌引导类</text>
+<text x="522" y="256" font-size="13" fill="#1f2328">抛售 · 割肉 · 断供 · 抓紧卖 · 亏本卖</text>
+<text x="522" y="280" font-size="12.5" fill="#1f2328">「此时不变，再不变就晚了」</text>
+<text x="522" y="314" font-size="12.5" fill="#854f0b">2026 起禁止虚假信息与传播唱衰楼市</text>
+</svg>
+<figcaption>图 2 · 2026 最新 A/B 类敏感词速查（完整词库）<span class="src">[D1-§五-最新敏感词库]</span></figcaption>
+</figure>
+
+<h3>必须满足的最低配置</h3>
+<div class="tw"><table>
+<thead><tr><th>项目</th><th>要求</th><th>来源</th></tr></thead>
+<tbody>
+<tr><td>时长</td><td>单盘/小区/房源视频 60–300 秒（1–5 分钟）；多盘对比 90 秒–5 分钟；黑屏不超过 3s</td><td><span class="src">[D1-§四-内容框架]</span><span class="src">[D1-§五]</span></td></tr>
+<tr><td>出镜与实拍</td><td>本人真人出镜且发布人与出镜人一致；出镜 ≥30 秒；实拍 ≥70% 或超过 1 分钟；物料 ≤30%</td><td><span class="src">[C01-02AGC实战之路]</span><span class="src">[D1-§五]</span></td></tr>
+<tr><td>画面占比</td><td>头部/人物遮挡画面超 1/2 不得超过 1 分钟；全程口播但房/周边画面少于 1 分钟不予通过</td><td><span class="src">[D1-§五]</span></td></tr>
+<tr><td>字幕与章节</td><td>必须有普通话字幕、不超两行框幕、不重叠；新盘/小区 8 选 5 章节、多盘 7 选 4 章节，必须打章节点且必须有总结</td><td><span class="src">[D1-§四-内容框架]</span><span class="src">[N1-十点]</span></td></tr>
+<tr><td>户型与规划</td><td>讲户型必须贴户型图；讲未来规划必须贴规划图（售楼处资料可）</td><td><span class="src">[D1-§四-房源视频]</span></td></tr>
+<tr><td>封面</td><td>使用贝壳号系统自带模板一键成图；背景为实拍图；人像完整无裁切、无遮挡；标题内提炼卖点；分辨率不低于 720P；不带「联系XX」引流</td><td><span class="src">[Q1-视频审核]</span><span class="src">[D1-§五-硬伤]</span></td></tr>
+<tr><td>文件规格</td><td>mp4（小写后缀），≤1G；导出帧率 24fps 可避免外网掉帧；拍摄 1080p、30/60fps，苹果手机关闭 HDR</td><td><span class="src">[D1-§六-电脑端]</span><span class="src">[Q1-视频上传]</span></td></tr>
+</tbody></table></div>
+
+<h3>硬伤总结（需严格规避，摘自 PDF 表）</h3>
+<div class="tw"><table>
+<thead><tr><th style="width:12%">维度</th><th>不可触碰的硬伤</th></tr></thead>
+<tbody>
+<tr><td>声音</td><td>声音严重不清晰 / 声画不同步 / AI 配音</td></tr>
+<tr><td>字幕</td><td>核心信息错误（封面、标题、楼盘小区名称错别字）/ 无字幕</td></tr>
+<tr><td>画面</td><td>画质严重不清晰 / 严重抖动 / 严重背光、色调异常 / 楼栋屏混杂 / 美颜特效致房间变形</td></tr>
+<tr><td>封面</td><td>照片与内容无关或低于 720P、带水印、人像严重畸变、错别字、无核心卖点、带「联系XX」引流</td></tr>
+<tr><td>原创度</td><td>严重查重 / 含无关 Logo（他人账号、其他平台）</td></tr>
+<tr><td>信息度</td><td>VR 画面 / 时长不符 60–300s / 黑屏&gt;3s / 观点夸张扭曲政策 / 绑定项目不一致 / 无有效信息量 / 房屋介绍部分&gt;50%（应改绑二手房源）/ 开头前 2s 完全静止照片 / 结尾明显话没说完</td></tr>
+</tbody></table></div>
+<p class="sub">来源：<span class="src">[D1-§四-硬伤总结]</span></p>
+</section>
+
+<section id="s1" class="stage">
+<h2>1 · 入门阶段：从 0 到稳定出片（0–4 周）</h2>
+<p><span class="badge b-blue">阶段目标</span>完成权限开通与设备准备，能独立拍出一条「无硬伤、必备要素齐全」的合格/优选视频，上线 ≥10 条。<span class="src">[D1-§三]</span><span class="src">[D1-§五]</span></p>
+
+<h3>1.1 核心概念（必须先懂）</h3>
+<ul>
+<li><strong>AGC 是什么：</strong>经纪人的站内「视频号」——2023 年贝壳布局短视频赛道的线上产品，真人出镜、实地拍摄、客观分析解读的探盘短视频，提供真实、细节、中立、专业的置业分析；已渗透分发在贝壳 APP 多个位置。<span class="src">[D1-§一]</span></li>
+<li><strong>短视频价值：</strong>2024 年 10 月数据，青岛成交客户中 27% 在近 30 天看过 AGC 视频，咨询客户中 37% 看过。<span class="src">[D1-§一]</span></li>
+<li><strong>四大展位优势：</strong>贝壳 APP 楼盘/小区/房源详情页头图展位置顶；无需贝壳币的免费专属展位且支持跨岗接收商机；视频商机展位永久有效（不离职、不关黑）；客户观看 10 秒后拍摄人获详情页主要展位与 30 分钟高精准商机保护。<span class="src">[D1-§二]</span></li>
+<li><strong>三类视频：</strong>房源视频（单个二手房源实拍带看讲解，难易度「易」，小白/资深均可）；单盘视频（单个新盘/小区，适合从业 1 年以上、有基础卖调能力）；多盘对比（2–3 个楼盘/小区比较，适合从业 1 年以上、有片区独到见解）。<span class="src">[D1-§四-视频类型]</span></li>
+<li><strong>两级评价体系：</strong>视频质量=精品/优选/合格/不合格；创作者等级=金牌/优选/内容创作者/未评级。2025 年 7 月 10 日起质量分下线，排序以「视频质量等级 + 创作者等级」为主，时效与消费数据为次。<span class="src">[D1-§八-排序规则]</span></li>
+</ul>
+
+<figure>
+<svg viewBox="0 0 980 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="AGC视频四大展位优势">
+<text x="490" y="28" text-anchor="middle" font-size="17" font-weight="700" fill="#1f2328">AGC 视频 · 四大展位优势（站内获客）</text>
+<rect x="8" y="45" width="232" height="135" rx="10" fill="#e6f1fb" stroke="#185fa5" stroke-width="2"/>
+<circle cx="40" cy="76" r="13" fill="#185fa5"/><text x="40" y="81" text-anchor="middle" font-size="13" fill="#fff" font-weight="700">1</text>
+<text x="124" y="81" text-anchor="middle" font-size="14.5" font-weight="700" fill="#185fa5">头图展位置顶</text>
+<text x="124" y="112" text-anchor="middle" font-size="12.5" fill="#1f2328">楼盘 / 小区 / 房源详情页</text>
+<text x="124" y="134" text-anchor="middle" font-size="12.5" fill="#1f2328">头部「探房」位置展示</text>
+<text x="124" y="160" text-anchor="middle" font-size="12" fill="#5f6672">新盘小区≤50条 房源≤20条</text>
+<rect x="252" y="45" width="232" height="135" rx="10" fill="#e1f5ee" stroke="#0f6e56" stroke-width="2"/>
+<circle cx="284" cy="76" r="13" fill="#0f6e56"/><text x="284" y="81" text-anchor="middle" font-size="13" fill="#fff" font-weight="700">2</text>
+<text x="368" y="81" text-anchor="middle" font-size="14.5" font-weight="700" fill="#0f6e56">免费商机展位</text>
+<text x="368" y="112" text-anchor="middle" font-size="12.5" fill="#1f2328">无需贝壳币拍摄上传</text>
+<text x="368" y="134" text-anchor="middle" font-size="12.5" fill="#1f2328">即可获得专属展位</text>
+<text x="368" y="160" text-anchor="middle" font-size="12" fill="#5f6672">支持跨岗接收商机</text>
+<rect x="496" y="45" width="232" height="135" rx="10" fill="#faeeda" stroke="#854f0b" stroke-width="2"/>
+<circle cx="528" cy="76" r="13" fill="#854f0b"/><text x="528" y="81" text-anchor="middle" font-size="13" fill="#fff" font-weight="700">3</text>
+<text x="612" y="81" text-anchor="middle" font-size="14.5" font-weight="700" fill="#854f0b">展位永久有效</text>
+<text x="612" y="112" text-anchor="middle" font-size="12.5" fill="#1f2328">视频上传后持续获客</text>
+<text x="612" y="134" text-anchor="middle" font-size="12.5" fill="#1f2328">不离职、不关黑即有效</text>
+<text x="612" y="160" text-anchor="middle" font-size="12" fill="#5f6672">长尾流量持续累积</text>
+<rect x="740" y="45" width="232" height="135" rx="10" fill="#fcebeb" stroke="#a32d2d" stroke-width="2"/>
+<circle cx="772" cy="76" r="13" fill="#a32d2d"/><text x="772" y="81" text-anchor="middle" font-size="13" fill="#fff" font-weight="700">4</text>
+<text x="856" y="81" text-anchor="middle" font-size="14.5" font-weight="700" fill="#a32d2d">30分钟商机保护</text>
+<text x="856" y="112" text-anchor="middle" font-size="12.5" fill="#1f2328">用户观看 10 秒后</text>
+<text x="856" y="134" text-anchor="middle" font-size="12.5" fill="#1f2328">拍摄人获主要展位</text>
+<text x="856" y="160" text-anchor="middle" font-size="12" fill="#5f6672">高精准商机保护</text>
+</svg>
+<figcaption>图 3 · AGC 视频四大展位优势<span class="src">[D1-§二]</span><span class="src">[D1-§八-展位数量]</span></figcaption>
+</figure>
+
+<h3>1.2 前置准备（开拍前一次性完成）</h3>
+<ol class="steps">
+<li><strong>开通权限：</strong>手机 Link/A+ 直接扫码学习 + 考试（店东、新房及二手经纪人都可扫码，通过后均可直接发视频），或在任一维护房源页下滑至 AGC 入口点「立即参与」，考试通过自动开通发布权限；电脑端用 Chrome 打开 <code>kol.ke.com</code> 注册，城市审核通过后开通新视频管理权限。<span class="src">[D1-§三]</span><span class="src">[C03-03AGC视频操作指南]</span></li>
+<li><strong>入群同步规则：</strong>扫码进入城市 AGC 战队群，同步规则与激励变化（二维码 7 天有效）。<span class="src">[D1-§三-扫码入群]</span></li>
+<li><strong>设备三件套：</strong>一部像素清晰的手机（1080p 即可，五年以上退役机也够用）；收音麦（几十元至 199 元已足够，工地/小区噪声环境必备）；云台（300–400 元大疆入门款或二手，核心解决抖动）。进阶再考虑补光灯、反光板、三脚架；起步不要上无人机、旗舰机。<span class="src">[C01-04AGC工具速成指南]</span><span class="src">[C05-05实战篇]</span></li>
+<li><strong>拍摄授权：</strong>新挂牌房源维护人享 7 天拍摄保护期，期间非维护人无法上传；历史房源全员可拍，但需联系维护人/告知业主并取得同意（维护人不同意但业主回复可以亦可拍，自行留存聊天记录截图）。严禁向业主收取拍摄费用。<span class="src">[D1-§七-二手房源规则]</span><span class="src">[Q1-视频拍摄]</span></li>
+<li><strong>选盘：</strong>后台先查楼盘流量与在线覆盖条数，优先「中高流量、视频少」的楼盘（50/20 条以下仍有展示机会）；新手先拍冷门盘/二手小区练手（竞争小、售楼部人少、手机可拍、长尾流量持久）。<span class="src">[D1-§六-电脑端]</span><span class="src">[C05-03方法篇]</span></li>
+</ol>
+
+<h3>1.3 具体拍摄步骤（照做即可）</h3>
+<ol class="steps">
+<li><strong>定类型：</strong>首条建议房源视频或单盘视频；不要一上来做多盘对比。<span class="src">[D1-§四-视频类型]</span></li>
+<li><strong>列结构：</strong>按官方框架列出章节。房源视频建议覆盖户型解读→价格分析（精确理解）→居住体验→小区解读→物业解读→总结&建议；新盘/小区 8 类章节选 5（必含第 8 类「总结：整体建议」）；多盘 7 类选 4（必含第 7 类「总结：整体建议」）。顺序可自定义，但必须打章节点。<span class="src">[D1-§四-视频内容框架]</span></li>
+<li><strong>写粗稿：</strong>一条视频只讲一件事；先写 3 个核心卖点，用大白话写成 10–20 字短句；禁用「完美/极致」等极限词，禁用军警、伟人像等敏感内容。<span class="src">[C05-03方法篇]</span><span class="src">[C05-04方法篇]</span></li>
+<li><strong>过红线：</strong>逐条核对楼栋号/楼层/单元/门牌、唱衰词、A/B 类敏感词；有疑问先删。<span class="src">[D1-卷首-重要提示]</span><span class="src">[D1-§五-最新敏感词库]</span></li>
+<li><strong>现场布机：</strong>用后置摄像头，人与镜头保持 1.5m 以上，确保环境明亮、避免逆光；云台固定，缓慢运镜；收音麦靠近声源。<span class="src">[D1-§五-优选视频]</span><span class="src">[N1-十点]</span></li>
+<li><strong>按动线拍：</strong>按平时带客户的路线走，镜头跟随脚步（玄关→厨房→餐客厅→卧室→阳台），单一画面不超过 5 秒；讲区位配区位图，讲户型必须贴户型图。<span class="src">[C05-05实战篇]</span><span class="src">[D1-§四-内容呈现方式]</span></li>
+<li><strong>开头结尾：</strong>开头 2–5 秒用项目亮点/疑问句/对话，禁止自我介绍与前 2s 静止照片；结尾必须有优缺点总结与购买建议，优势重点讲、劣势一句带过。<span class="src">[D1-§五-优选视频]</span><span class="src">[D1-§四-硬伤总结]</span></li>
+<li><strong>封面与字幕：</strong>用贝壳号系统模板一键成图，背景为实拍图，人像完整不裁切不被文字遮挡；字幕简洁、描边、普通话、无错别字、不超两行。<span class="src">[Q1-视频审核]</span><span class="src">[N1-十点]</span></li>
+</ol>
+
+<h3>1.4 参数与场景选择 + 官方章节清单</h3>
+<div class="tw"><table>
+<thead><tr><th>项目</th><th>入门建议值</th><th>为什么</th><th>来源</th></tr></thead>
+<tbody>
+<tr><td>分辨率/帧率</td><td>1080p、30 帧或 60 帧；苹果手机关闭 HDR；导出前确认 24fps 输出限制</td><td>外网按 24fps 输出，过高帧率被压缩会掉帧、偏色</td><td><span class="src">[Q1-视频上传]</span></td></tr>
+<tr><td>画幅</td><td>推荐竖屏 9:16；横屏可用 4:3；不得横竖屏混剪</td><td>平台不限制横竖，但过宽/过窄影响观感，混剪直接驳回</td><td><span class="src">[N1-十点]</span><span class="src">[D1-§五]</span></td></tr>
+<tr><td>时长</td><td>60–300 秒；多盘 90 秒起；黑屏≤3s</td><td>低于 60 秒基础底线不通过</td><td><span class="src">[D1-§五]</span></td></tr>
+<tr><td>声音</td><td>收音麦 + 人声优先，BGM 压低，后期降噪；禁止 AI 配音</td><td>声音不清晰、声画不同步、AI 配音均为硬伤</td><td><span class="src">[D1-§五-优选视频]</span><span class="src">[D1-§四-硬伤总结]</span></td></tr>
+<tr><td>光线</td><td>白天明亮环境；避免逆光、混合色温；必要时补光灯/反光板</td><td>明暗不均、过曝、色温偏差会被打「拍摄光线待优化」</td><td><span class="src">[D1-§五-优选视频]</span></td></tr>
+<tr><td>场景</td><td>小区外立面、园林、入户大堂、样板间动线、配套实景、物业细节</td><td>场景过少会被判「内容轻微失衡」；配套讲解必须有画面支撑</td><td><span class="src">[D1-§五]</span><span class="src">[N2-高分框架]</span></td></tr>
+</tbody></table></div>
+
+<div class="tw"><table>
+<thead><tr><th style="width:14%">视频类型</th><th style="width:14%">章节数量</th><th>官方章节清单（顺序可自定义，必须打章节点）</th><th style="width:14%">必选</th></tr></thead>
+<tbody>
+<tr><td>新盘 / 小区</td><td>≥60秒，8 选 5</td><td>①地段分析 ②商业配套 ③交通配套 ④邻近学校 ⑤楼盘解读 ⑥居住体验 ⑦（价格/竞品比较）⑧总结：整体建议</td><td>第 8 类总结必须有</td></tr>
+<tr><td>多盘对比</td><td>90秒–5分钟，7 选 4</td><td>①地段分析 ②商业配套 ③交通配套 ④邻近学校 ⑤小区解读 ⑥居住体验 ⑦总结：整体建议</td><td>第 7 类总结必须有</td></tr>
+<tr><td>房源视频</td><td>60秒–5分钟</td><td>户型解读 → 价格分析（精确理解）→ 居住体验 → 小区解读 → 物业解读 → 总结&建议</td><td>讲户型必贴户型图</td></tr>
+</tbody></table></div>
+<p class="sub">来源：<span class="src">[D1-§四-新盘小区视频]</span><span class="src">[D1-§四-多盘对比视频]</span><span class="src">[D1-§四-房源视频]</span>　注：新盘第 7 类在 PDF OCR 中识别为「月亮比较」，疑为「价格比较/竞品比较」识别误差，实操以平台后台章节选项为准。</p>
+
+<h3>1.4b 补充：拍摄前五项确认与基础运镜（来自配套拍摄课）</h3>
+<ul>
+<li><strong>五项核心确认：</strong>脚本（先写分镜脚本再拍，不要想到什么拍什么）、人物（真人出镜开头露脸，不用 AI 配音）、场景（只拍有看点的）、时间（避开中午与晚间硬光）、画面（原相机、关闭美颜、清晰不抖）。<span class="src">[K1-手机拍摄必学]</span><span class="src">[K2-他明明刷到了我的视频]</span></li>
+<li><strong>构图与机位：</strong>三等分/黄金分割构图；低机位平视拍室内更整齐；广角适度拉伸空间；镜头避免眩晕。<span class="src">[K1-02视频2]</span></li>
+<li><strong>基础运镜：</strong>先掌握推、拉、摇、移与固定/人机分离走位，保证画质清晰、不抖、无眩晕感，再考虑炫酷运镜。短视频创作「10% 靠教、30% 靠自学、60% 靠反复实操」。<span class="src">[K1-02视频2]</span></li>
+<li><strong>账号内容结构：</strong>房源探盘（3 卖点讲清、不报面积流水账）+ 生活场景（小区的一天）+ 干货科普（客户常见 50 问）+ 客户故事（真实画像与选择理由）+ 一线情报（与业主客户交流所得）。<span class="src">[K2-账号构成完整度]</span></li>
+</ul>
+
+<h3>1.5 操作流程（一条视频的完整闭环）</h3>
+<p><code>查流量/覆盖 → 定类型与章节 → 写稿过红线 → 现场授权与布机 → 分镜拍摄 → 剪映粗剪+字幕 → 模板封面 → 后台发布与绑定 → 5 分钟后复查上线</code><span class="src">[D1-§六]</span></p>
+
+<h3>1.6 检查清单（发布前逐项打勾）</h3>
+<ul class="check">
+<li>发布人与出镜人一致，真人出镜 ≥30 秒且为现场实拍</li>
+<li>时长 60–300 秒（多盘 ≥90 秒），实拍 ≥70%，物料 ≤30%，黑屏≤3s</li>
+<li>无楼栋号/楼层/单元/门牌，无唱衰与 A/B 类敏感词，无军警/伟人像</li>
+<li>有普通话字幕、无错别字，开头非自我介绍/非静止照片，结尾有总结与购买建议</li>
+<li>讲户型贴户型图，讲规划贴规划图，配套讲解有画面支撑</li>
+<li>镜头与人距离 ≥1.5m，人脸占比合适，画面稳定不抖、不模糊、不过曝</li>
+<li>无分屏/画中画、无无关 Logo、无过度美颜特效、无 AI 配音</li>
+<li>封面用系统模板、实拍背景、人像完整、卖点清晰、分辨率 ≥720P</li>
+<li>关联项目绑定正确：单盘绑名称、单房源绑房源编号、多盘依次绑定</li>
+<li>文件为小写 mp4、≤1G、标题 ≤20 字符</li>
+<li>房/周边画面累计 ≥1 分钟，人物遮挡画面超 1/2 不超过 1 分钟</li>
+<li>戴收音麦、环境明亮、云台稳定、画面 9:16 或 4:3 不混剪</li>
+</ul>
+<p class="sub">来源：<span class="src">[D1-§五-基础底线]</span><span class="src">[D1-§四-硬伤总结]</span><span class="src">[D1-§六-易错点]</span><span class="src">[N1-十点]</span><span class="src">[Q1-视频审核]</span></p>
+
+<h3>1.7 常见错误与优化</h3>
+<div class="tw"><table>
+<thead><tr><th>错误</th><th>后果</th><th>优化动作</th></tr></thead>
+<tbody>
+<tr><td>自我介绍开头、前 2s 静止照片、一镜到底</td><td>开头低质、硬伤驳回、完播率低</td><td>亮点/疑问句开头；每 3 秒切镜；按带看动线走</td></tr>
+<tr><td>手持拍摄、环境嘈杂、AI 配音</td><td>轻度抖动、声音不清晰、声画不同步硬伤</td><td>云台/三脚架 + 后置摄像头；收音麦靠近声源；真人原声</td></tr>
+<tr><td>人脸怼脸拍、逆光、昏暗</td><td>人脸占比异常、模糊背光</td><td>后退到 1.5m 以上；调整朝向后补光/反光板</td></tr>
+<tr><td>照搬售楼处说辞、罗列参数</td><td>内容失衡、无买点</td><td>翻译成生活语言，一条只讲 3 个卖点</td></tr>
+<tr><td>封面自制、人像被文字遮挡</td><td>封面驳回</td><td>改用系统模板 + 实拍背景 + 无遮挡人像</td></tr>
+<tr><td>同小区 30 天内重复发布、同视频多盘绑定</td><td>重复违规处罚</td><td>按 30 天规则排期；一视频一绑定</td></tr>
+<tr><td>使用极限词/A/B 类敏感词、提及具体楼层</td><td>直接驳回</td><td>发布前按红线清单与敏感词图逐词检查</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="s2" class="stage s2">
+<h2>2 · 进阶阶段：从合格到精品（1–3 个月）</h2>
+<p><span class="badge b-teal">阶段目标</span>把「拍得出来」升级为「拍得有用」：精品率从 0 提到 &gt;0 并持续上升，稳定优选、出现有效商机，冲刺优选创作者标签。<span class="src">[D1-§九]</span><span class="src">[T1-统计]</span></p>
+
+<h3>2.1 核心概念（进阶四步法）</h3>
+<ul>
+<li><strong>精品视频标准：</strong>无差质量问题 + 1 个或多个增值点信息。精品率与转化强相关：榜单中有精品视频者平均商机 242.8、成交率 36.1%，无精品者 18.5 / 7.6%；精品率 ≥60% 组成交率 57.1%。<span class="src">[D1-§四-精品视频标准]</span><span class="src">[T1-统计]</span></li>
+<li><strong>优选视频五大方面：</strong>声音、字幕、原创度、信息度、画面——对应 16 个质量标签（清晰度、声音质量、字幕效果、内容重复度、内容平衡性、画面抖动、Logo、开头、封面、结尾、拍摄光线、人脸占比、画面分割、特效等），任一标签低质都会被降级。<span class="src">[D1-§四-优选视频五大方面]</span></li>
+<li><strong>信息密度 = 完播率：</strong>开播 2 秒跳出约 10%、5 秒约 15%、20 多秒约 60%，前 5 秒抓不住人后面全白搭；客户是来拿决策信息的，不是看广告。<span class="src">[C05-03方法篇]</span></li>
+<li><strong>四步法：</strong>选对盘（拍什么）→ 提炼卖点（说什么）→ 搭建结构（怎么排）→ AI 写文案（怎么写），一步不能少。<span class="src">[C05-03方法篇]</span></li>
+<li><strong>选盘策略：</strong>依创作者等级选盘——先升级标签再卷流量。无标签/低等级先做冷门盘与二手小区之王（竞争小、好练台风、长尾流量）；拿到金牌再攻流量盘。<span class="src">[C05-03方法篇]</span></li>
+<li><strong>爆款拆解三维度：</strong>从客户、自身内容、平台三个角度拆解高流量/高咨询视频，形成「保存—拆解—迁移」习惯。<span class="src">[C02-02探盘拆解_解密爆款逻辑]</span></li>
+</ul>
+
+<figure>
+<svg viewBox="0 0 980 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="优选视频五大方面与16个质量标签">
+<text x="490" y="28" text-anchor="middle" font-size="17" font-weight="700" fill="#1f2328">优选视频 · 五大方面 × 16 个质量标签</text>
+<rect x="330" y="45" width="320" height="48" rx="24" fill="#185fa5"/>
+<text x="490" y="76" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">优选视频（无硬伤 + 有信息）</text>
+<line x1="490" y1="93" x2="490" y2="115" stroke="#9aa4b2" stroke-width="2"/>
+<line x1="105" y1="115" x2="875" y2="115" stroke="#9aa4b2" stroke-width="2"/>
+<line x1="105" y1="115" x2="105" y2="135" stroke="#9aa4b2" stroke-width="2"/>
+<line x1="298" y1="115" x2="298" y2="135" stroke="#9aa4b2" stroke-width="2"/>
+<line x1="490" y1="115" x2="490" y2="135" stroke="#9aa4b2" stroke-width="2"/>
+<line x1="682" y1="115" x2="682" y2="135" stroke="#9aa4b2" stroke-width="2"/>
+<line x1="875" y1="115" x2="875" y2="135" stroke="#9aa4b2" stroke-width="2"/>
+<rect x="10" y="135" width="190" height="185" rx="10" fill="#e6f1fb" stroke="#185fa5"/>
+<text x="105" y="160" text-anchor="middle" font-size="14" font-weight="700" fill="#185fa5">① 声音</text>
+<text x="105" y="188" text-anchor="middle" font-size="12.5" fill="#1f2328">声音质量</text>
+<text x="105" y="214" text-anchor="middle" font-size="12.5" fill="#1f2328">视频清晰度</text>
+<text x="105" y="240" text-anchor="middle" font-size="12.5" fill="#1f2328">声画同步</text>
+<text x="105" y="266" text-anchor="middle" font-size="12.5" fill="#5f6672">收音麦+人声优先</text>
+<text x="105" y="292" text-anchor="middle" font-size="12.5" fill="#5f6672">禁 AI 配音</text>
+<rect x="203" y="135" width="190" height="185" rx="10" fill="#e1f5ee" stroke="#0f6e56"/>
+<text x="298" y="160" text-anchor="middle" font-size="14" font-weight="700" fill="#0f6e56">② 字幕</text>
+<text x="298" y="188" text-anchor="middle" font-size="12.5" fill="#1f2328">字幕效果</text>
+<text x="298" y="214" text-anchor="middle" font-size="12.5" fill="#1f2328">错别字/语气词</text>
+<text x="298" y="240" text-anchor="middle" font-size="12.5" fill="#1f2328">不超两行</text>
+<text x="298" y="266" text-anchor="middle" font-size="12.5" fill="#5f6672">普通话+描边</text>
+<text x="298" y="292" text-anchor="middle" font-size="12.5" fill="#5f6672">不重叠不缺失</text>
+<rect x="396" y="135" width="188" height="185" rx="10" fill="#faeeda" stroke="#854f0b"/>
+<text x="490" y="160" text-anchor="middle" font-size="14" font-weight="700" fill="#854f0b">③ 原创度</text>
+<text x="490" y="188" text-anchor="middle" font-size="12.5" fill="#1f2328">内容重复度</text>
+<text x="490" y="214" text-anchor="middle" font-size="12.5" fill="#1f2328">无关 Logo</text>
+<text x="490" y="240" text-anchor="middle" font-size="12.5" fill="#1f2328">一稿多拍</text>
+<text x="490" y="266" text-anchor="middle" font-size="12.5" fill="#5f6672">原创实拍</text>
+<text x="490" y="292" text-anchor="middle" font-size="12.5" fill="#5f6672">差异化角度</text>
+<rect x="587" y="135" width="190" height="185" rx="10" fill="#fcebeb" stroke="#a32d2d"/>
+<text x="682" y="160" text-anchor="middle" font-size="14" font-weight="700" fill="#a32d2d">④ 信息度</text>
+<text x="682" y="188" text-anchor="middle" font-size="12.5" fill="#1f2328">内容平衡性</text>
+<text x="682" y="214" text-anchor="middle" font-size="12.5" fill="#1f2328">开头质量</text>
+<text x="682" y="240" text-anchor="middle" font-size="12.5" fill="#1f2328">结尾质量</text>
+<text x="682" y="266" text-anchor="middle" font-size="12.5" fill="#5f6672">总结+购买建议</text>
+<text x="682" y="292" text-anchor="middle" font-size="12.5" fill="#5f6672">场景丰富</text>
+<rect x="780" y="135" width="190" height="185" rx="10" fill="#f3f0fa" stroke="#6f42a8"/>
+<text x="875" y="160" text-anchor="middle" font-size="14" font-weight="700" fill="#6f42a8">⑤ 画面</text>
+<text x="875" y="188" text-anchor="middle" font-size="12.5" fill="#1f2328">画面抖动</text>
+<text x="875" y="214" text-anchor="middle" font-size="12.5" fill="#1f2328">拍摄光线</text>
+<text x="875" y="240" text-anchor="middle" font-size="12.5" fill="#1f2328">人脸占比</text>
+<text x="875" y="266" text-anchor="middle" font-size="12.5" fill="#1f2328">封面质量</text>
+<text x="875" y="292" text-anchor="middle" font-size="12.5" fill="#5f6672">画面分割/特效</text>
+</svg>
+<figcaption>图 4 · 优选视频五大方面与质量标签（任一低质即被打标签）<span class="src">[D1-§四-优选视频五大方面]</span></figcaption>
+</figure>
+
+<h3>2.2 前置准备</h3>
+<ol class="steps">
+<li><strong>建数据看板：</strong>按周记录上线/优选/精品/不合格条数与三率，复盘驳回标签分布。<span class="src">[T1-表头]</span></li>
+<li><strong>建素材库：</strong>项目销讲说辞、自己踩盘笔记、同类爆款视频文案，三类原料先攒齐。<span class="src">[C05-04方法篇]</span></li>
+<li><strong>建卖点库：</strong>每个盘提炼 5–8 个核心卖点，各写成 10–20 字短句，按产品/配套/优劣势分类，总量控制在 100 字内。<span class="src">[C05-04方法篇]</span></li>
+<li><strong>设备小升级：</strong>保持三件套，按需加补光灯、反光板、稳定三脚架；仍不需要无人机与旗舰机。<span class="src">[C01-04AGC工具速成指南]</span></li>
+<li><strong>锁定 Essentials：</strong>练熟三个拍摄心法与三个剪辑技巧（见 2.3、2.5）。<span class="src">[C05-05实战篇]</span></li>
+</ol>
+
+<h3>2.3 具体拍摄步骤（可照做）</h3>
+<ol class="steps">
+<li><strong>选盘：</strong>按等级与流量/覆盖表定盘；同盘 30 天内不重复发。<span class="src">[C05-03方法篇]</span><span class="src">[Q1-视频发布]</span></li>
+<li><strong>筛卖点：</strong>从 8 个卖点中选 3 个翻译成生活语言。示例：「地铁口 800 米、首付 20 万、动静分区」→「二环边走路几分钟到地铁，首付几十万就能买三居室，客厅看电视、卧室休息互不打扰」。<span class="src">[C05-04方法篇]</span></li>
+<li><strong>搭三段式结构：</strong>①开头抓人（5 种风格任选：悬念式、数据冲击、情感共鸣、沉浸式体验、权威背书）；②中间讲干货：先区位（大到小）→ 产品/面积 → 五大配套 → 样板间；③结尾优劣势总结，重优势、轻劣势。<span class="src">[C05-04方法篇]</span></li>
+<li><strong>AI 写文案：</strong>找素材 → 提炼短句卖点并分类 → 喂给豆包等 AI 工具要求「口语化/精美」串稿 → 按自己说话习惯微调 → 过敏感词。<span class="src">[C05-04方法篇]</span></li>
+<li><strong>高频镜头转换：</strong>21 秒切 7 个镜头（约 3 秒一镜）：出镜讲解 → 楼盘外观 → 园林细节 → 物业服务 → 样板间 → 区位图 → 户型图，避免客户走神。<span class="src">[C05-05实战篇]</span></li>
+<li><strong>沉浸式动线：</strong>按平时带客户路线拍样板间——进门 → 玄关 → 厨房 → 餐厅 → 客厅 → 阳台 → 次卧 → 书房 → 主卧，镜头跟随脚步，给客户「自己在逛」的代入感。<span class="src">[C05-05实战篇]</span></li>
+<li><strong>可视化分镜：</strong>讲区位配区位图/地图截图；讲户型必须配户型图并指明主卧、次卧、卫生间位置；信息密度直接翻倍。<span class="src">[C05-05实战篇]</span><span class="src">[D1-§四]</span></li>
+<li><strong>剪映三技巧：</strong>花字（文本→新建文本→选模板→拖到对应时间点）、画中画（底部按钮→新增画中画→加户型图/区位图→调整出现消失时间）、关键帧（静态图片动起来，用菱形关键帧图标 + 移动位置，做小鸭子走户型图/区位图放大）。<span class="src">[C11-技能课—AGC视频剪映教学]</span></li>
+<li><strong>发布复盘：</strong>按第 4 节 SOP 发布绑定；48 小时后记录质量标签与驳回原因，下一轮只改最弱一环。<span class="src">[D1-§六]</span><span class="src">[Q1-视频审核]</span></li>
+</ol>
+
+<h3>2.4 参数与场景选择要点</h3>
+<div class="tw"><table>
+<thead><tr><th>维度</th><th>进阶做法</th><th>来源</th></tr></thead>
+<tbody>
+<tr><td>选盘</td><td>低等级先冷门盘/二手小区（竞争小、售楼部人少、长尾流量）；金牌后攻中高流量热门盘</td><td><span class="src">[C05-03方法篇]</span></td></tr>
+<tr><td>开头</td><td>前 2–5 秒定生死：悬念式 / 数据冲击 / 情感共鸣 / 沉浸式体验 / 权威背书</td><td><span class="src">[C05-04方法篇]</span></td></tr>
+<tr><td>镜头节奏</td><td>21 秒 7 镜；单一画面不超过 5 秒；关键帧让静态图动起来</td><td><span class="src">[C05-05实战篇]</span></td></tr>
+<tr><td>信息支撑</td><td>区位配地图/区位图；户型配户型图；配套配实拍或数据截图；规划配规划图</td><td><span class="src">[D1-§四]</span><span class="src">[N2-高分框架]</span></td></tr>
+<tr><td>光线与画面</td><td>明亮不逆光、统一色温；避免过曝、严重抖动、人脸占比失衡</td><td><span class="src">[D1-§五-优选视频]</span></td></tr>
+<tr><td>文案合规</td><td>「赠送面积」改「不计入产权 / 一半计入产权」；「超高性价比」改「高性价比」；避开完美、极致、军警、伟人像及 A/B 类敏感词</td><td><span class="src">[C05-04方法篇]</span><span class="src">[D1-§五-敏感词表]</span></td></tr>
+</tbody></table></div>
+
+<h3>2.5 操作流程与检查清单</h3>
+<p><code>选盘 → 卖点库（8 选 3 生活化）→ 三段式结构 → AI 文案 → 分镜设计 → 现场拍摄 → 剪映三技巧 → 发布 → 数据复盘</code></p>
+<ul class="check">
+<li>一条视频只有一个主题，3 个卖点讲透，不东拉西扯</li>
+<li>开头用五种吸睛方式之一，非自我介绍；结尾优势重点讲、劣势一句带过</li>
+<li>中间按「区位→产品→配套→样板间」由大到小推进，章节打点完整</li>
+<li>每 3 秒左右切镜；无单镜头超 5 秒；无空镜堆积</li>
+<li>区位图、户型图、规划图、配套画面均已就位，图文对照</li>
+<li>花字只强调关键卖点；画中画素材出现/消失时间与讲解同步</li>
+<li>关键帧用在户型图/区位图重点区域；不喧宾夺主</li>
+<li>极限词、军警、伟人像、赠送表述、A/B 类唱衰词已全部清理</li>
+<li>本周复盘：优选率、精品率、驳回标签 Top3，已写进下周改进项</li>
+</ul>
+
+<h3>2.6 常见错误与优化</h3>
+<div class="tw"><table>
+<thead><tr><th>错误</th><th>原因/后果</th><th>优化方法</th></tr></thead>
+<tbody>
+<tr><td>上来就拍热门盘</td><td>低等级曝光权重低，正反馈来得慢</td><td>先做冷门盘王者，升级标签后再卷流量</td></tr>
+<tr><td>照搬参数、售楼处话术</td><td>客户听不懂，无买点</td><td>翻译成生活语言，用「好处」替代「参数」</td></tr>
+<tr><td>一条视频讲 8 个卖点</td><td>信息过载、节奏拖沓</td><td>8 选 3，一条讲透</td></tr>
+<tr><td>空镜 &gt;5 秒、一镜到底</td><td>完播率崩塌，被打「内容失衡」</td><td>高频切镜 + 动线设计 + 可视化分镜</td></tr>
+<tr><td>结尾列 1 个优势 5 个劣势</td><td>劝退客户</td><td>重优势、轻劣势，劣势客观提一句即可</td></tr>
+<tr><td>用「完美」「极致」「赠送面积」「超高性价比」</td><td>机器识别直接驳回</td><td>换中性表述：亮点鲜明 / 不计入产权 / 高性价比</td></tr>
+<tr><td>AI 原文直接用</td><td>不像自己说话，口播生硬</td><td>按自己说话习惯微调，再过敏感词</td></tr>
+<tr><td>一稿多拍、删除后重传同一视频</td><td>重复视频违规，关黑风险</td><td>换拍摄形式与内容，30 天同盘不重复</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="s3" class="stage s3">
+<h2>3 · 高手阶段：从精品到稳定成交（3–6 个月以上）</h2>
+<p><span class="badge b-amber">阶段目标</span>拿到并保住金牌/优选标签，把视频变成稳定的商机入口与信任资产，形成可复制的个人 IP 与团队作业流程。<span class="src">[D1-§九]</span><span class="src">[C01-03AGC实战之路2]</span></p>
+
+<h3>3.1 核心概念</h3>
+<ul>
+<li><strong>等级即流量：</strong>等级越高，流量加权、优先审核、外展标签、额外激励越多；2025 年 7 月 10 日起质量分下线，详情页头部排序以视频质量等级 + 创作者等级为主。展位容量：新盘/小区头部最多 50 条，二手房源最多 20 条。<span class="src">[D1-§八]</span><span class="src">[N1-权益表]</span></li>
+<li><strong>长期主义：</strong>AGC 不是速成赛道——三个月是基础、半年是门槛；前期有商机无成交是常态，靠持续输出积累信任、靠时间打磨内容，最终转化。<span class="src">[C01-04AGC工具速成指南]</span></li>
+<li><strong>个人 IP：</strong>客户咨询的楼盘未必适合他，需深挖需求后匹配同类/更合适楼盘，并把对应视频发给客户；持续实地高质量创作是为了打造个人 IP，而非单次获客。<span class="src">[C01-01导入：以质取胜]</span></li>
+<li><strong>商机转化公式：</strong>快速响应 + 专业沟通 + 视频号人设 = 高转化；商机进线后第一时间响应、加企微、用视频号内容持续触达。<span class="src">[K3-客户跟进]</span></li>
+<li><strong>可复制团队化：</strong>两两搭档、拍摄保护与分给机制、周拍任务 + 现金/贝壳币激励，可实现月产 300+ 条、商机 1200+ 组、累计 35 单；视频同步分发小红书、视频号等外网平台。<span class="src">[C01-03AGC实战之路2]</span></li>
+</ul>
+
+<figure>
+<svg viewBox="0 0 980 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="AGC创作者等级金字塔与发布次数三条规则">
+<text x="490" y="28" text-anchor="middle" font-size="17" font-weight="700" fill="#1f2328">创作者等级金字塔 · 晋级与保级</text>
+<rect x="60" y="45" width="420" height="52" rx="8" fill="#185fa5"/>
+<text x="270" y="78" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">金牌创作者（A级）· 免审 + 流量加权 + 外标签</text>
+<rect x="100" y="105" width="340" height="52" rx="8" fill="#4a86bd"/>
+<text x="270" y="138" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">优选创作者（B级）· 优先审核 + 权益标签</text>
+<rect x="140" y="165" width="260" height="52" rx="8" fill="#9dbcd8"/>
+<text x="270" y="198" text-anchor="middle" font-size="15" font-weight="700" fill="#1f2328">内容创作者（C级）</text>
+<rect x="180" y="225" width="180" height="52" rx="8" fill="#e6f1fb" stroke="#185fa5"/>
+<text x="270" y="258" text-anchor="middle" font-size="15" font-weight="700" fill="#185fa5">未评级创作者</text>
+<line x1="60" y1="290" x2="500" y2="290" stroke="#9aa4b2" stroke-width="2"/>
+<text x="270" y="310" text-anchor="middle" font-size="12.5" fill="#5f6672">逐级晋升 · 每月考核 · 次月 1–10 日评级，10 日前后公布</text>
+<rect x="515" y="45" width="450" height="232" rx="10" fill="#faeeda" stroke="#854f0b" stroke-width="2"/>
+<text x="740" y="75" text-anchor="middle" font-size="15" font-weight="700" fill="#854f0b">发布次数三条规则（必懂）</text>
+<text x="535" y="105" font-size="13" font-weight="600" fill="#854f0b">① 修改重提不计次</text>
+<text x="535" y="127" font-size="12.5" fill="#1f2328">驳回后在原视频基础上修改重传，无论结果均不额外计数</text>
+<text x="535" y="160" font-size="13" font-weight="600" fill="#854f0b">② 删除重传会计次</text>
+<text x="535" y="182" font-size="12.5" fill="#1f2328">删除驳回视频后重新上传新文件，若通过上线单独计 1 次名额</text>
+<text x="535" y="215" font-size="13" font-weight="600" fill="#854f0b">③ 下线不返还次数</text>
+<text x="535" y="237" font-size="12.5" fill="#1f2328">上线后因房源下架导致「已下线」，不返还已消耗发布次数</text>
+<text x="535" y="265" font-size="12.5" fill="#5f6672">每月发布次数于次月 1 日 0 点自动重置</text>
+</svg>
+<figcaption>图 5 · 创作者等级金字塔与发布次数规则<span class="src">[D1-§九-创作者等级权益及定级条件]</span></figcaption>
+</figure>
+
+<h3>3.2 前置准备</h3>
+<ol class="steps">
+<li><strong>等级达标：</strong>历史累计上线 ≥10 条、当月上线 ≥3 条；金牌需当前为优选创作者后扫码自提报（每月 1 次，全月可提报），优选由平台统一评级、自行提报无效；结果次月 1–10 日产生、10 日前后公布。<span class="src">[D1-§九-创作者等级]</span><span class="src">[N1-创作者标签]</span></li>
+<li><strong>保级意识：</strong>标签有效期 1 个月，当月上线 3 条即可维持；低质、重复素材、反复不过审将降为内容创作者。<span class="src">[N1-如何维持]</span></li>
+<li><strong>读懂次数规则：</strong>修改重提不计次、删除重传计 1 次、下线不返还次数；每月次数次月 1 日重置——按此规划当月发布节奏，避免因删除重传浪费名额。<span class="src">[D1-§九-定级条件]</span></li>
+<li><strong>客户分层：</strong>按需求迫切度与购买力分为「本月必须成交 / 下月可成交 / 长期维护」三类，分别设定跟进频次与内容。<span class="src">[K3-客户跟进]</span></li>
+<li><strong>目标盘与激励：</strong>跟踪集团/城市目标盘（集团每周二更新），用「0 覆盖 + 优选」拿贝壳币；同一账号单天上传不限量，但手机端单房源最多 3 条。<span class="src">[D1-§九-拍摄激励]</span><span class="src">[Q1-视频发布]</span></li>
+<li><strong>团队机制：</strong>建立两两搭档、拍摄保护、分给规则与周任务激励，减少单兵消耗。<span class="src">[C01-03AGC实战之路2]</span></li>
+</ol>
+
+<h3>3.3 具体拍摄步骤（高阶）</h3>
+<ol class="steps">
+<li><strong>建立脚本模板：</strong>把「选盘—3 卖点—三段式—五种开头」固化为模板，每次只换项目与卖点，降低创作成本。<span class="src">[C05-03方法篇]</span><span class="src">[C05-04方法篇]</span></li>
+<li><strong>反同质化：</strong>同一楼盘不同视角（业主视角/通勤视角/总价视角），避免一稿多拍；高流量盘用多盘对比与深度解读拉差异。<span class="src">[C02-02探盘拆解]</span><span class="src">[D1-§七-重复视频]</span></li>
+<li><strong>高阶拍剪：</strong>在高频切镜/动线/可视化分镜基础上，加入关键帧动画、光影层次与更丰富的运镜；参考「百万剪辑师」「路过我的生活」「摄影师吴云龙」等学习资源。<span class="src">[C05-05实战篇]</span></li>
+<li><strong>深度内容：</strong>按官方章节框架做多盘对比（7 选 4、≥90 秒），把地段/配套/交通/学校/小区/居住体验做成横向比较，结尾给明确购买建议。<span class="src">[D1-§四-多盘对比视频]</span></li>
+<li><strong>专业形象：</strong>工装、专业积极（男士注意 6S 标准）；封面统一风格但不千篇一律；把「突出专业 → 建立信任 → 促进成交」做成可见的画面语言。<span class="src">[D1-§五-衣着规范]</span><span class="src">[N2-高分框架]</span></li>
+<li><strong>跨端分发：</strong>AGC 视频同步分发至视频号、小红书等平台，形成站内外双渠道触达。<span class="src">[C01-03AGC实战之路2]</span></li>
+</ol>
+
+<h3>3.4 参数与场景选择要点</h3>
+<div class="tw"><table>
+<thead><tr><th>维度</th><th>高手做法</th><th>来源</th></tr></thead>
+<tbody>
+<tr><td>产出节奏</td><td>每周 10–20 条高质量视频为进阶标杆；起步可先每周 2–3 条高质量，重质量</td><td><span class="src">[C01-04AGC工具速成指南]</span></td></tr>
+<tr><td>视频类型</td><td>从房源/单盘升级到多盘对比（90 秒–5 分钟、7 选 4 章节、必含总结）</td><td><span class="src">[D1-§四]</span></td></tr>
+<tr><td>选盘</td><td>金牌后主攻中高流量热门盘；同步保留二手小区长尾流量池</td><td><span class="src">[C05-03方法篇]</span></td></tr>
+<tr><td>展位运营</td><td>监控目标盘在线条数（≤50/20 条仍有展示机会），用等级与时效抢排序</td><td><span class="src">[D1-§八]</span></td></tr>
+<tr><td>画面与光线</td><td>统一色温、补光与反光板做层次；关键帧放大重点区域；封面风格化但不违规</td><td><span class="src">[D1-§五]</span><span class="src">[C05-05实战篇]</span></td></tr>
+</tbody></table></div>
+
+<h3>3.5 操作流程：从商机到成交的标准动作</h3>
+<ol class="steps">
+<li><strong>第一时间响应：</strong>CPT/AGC 商机进线后立即响应并加企业微信，不挑商机、不放过任何一条。<span class="src">[K3-客户跟进]</span></li>
+<li><strong>双渠道触达：</strong>加微信后把视频号/AGC 内容推给客户，让客户在成交前先认识你、熟悉你。<span class="src">[K3-客户跟进]</span></li>
+<li><strong>需求挖掘：</strong>记录区位、总价预算、几居室、自住或投资、配套偏好（地铁/商业/学校）、朝向与人车分流等关键项。<span class="src">[K4-商机转化]</span></li>
+<li><strong>需求匹配：</strong>按「现状—难点—影响—方案」四步提问洞察需求；匹配合适房源/楼盘，并把对应视频发给客户。<span class="src">[K4-客源转化]</span><span class="src">[C01-01导入]</span></li>
+<li><strong>带看体验：</strong>带看前准备资料册、人员匹配；带看中真诚告知劣势与不利因素；带看后及时复盘。<span class="src">[K4-客源转化]</span></li>
+<li><strong>谈单与售后：</strong>引导客户选择可靠中介、争取真实优惠而非返佣；成交后手写信/鲜花水果等温情售后，撬动转介绍。<span class="src">[K4-客源转化]</span></li>
+<li><strong>成交提报：</strong>客户咨询手机号与成交手机号一致时系统自动抓取（每单 300 币）；不一致或合作成交需自主填表提交。<span class="src">[Q1-成交提报]</span></li>
+</ol>
+
+<h3>3.6 检查清单</h3>
+<ul class="check">
+<li>本月上线 ≥3 条、累计 ≥10 条；标签状态已自查，保级无风险</li>
+<li>每月发布次数按「三条规则」规划，未因删除重传浪费名额</li>
+<li>视频质量标签稳定在优选/精品，无低质、重复、反复不过审</li>
+<li>目标盘 0 覆盖优选已排期，激励规则（每周二更新等）已同步</li>
+<li>每条视频绑定正确、无 30 天重复、无跨项目滥用</li>
+<li>脚本模板已固化，同盘内容差异化角度已列出</li>
+<li>商机 5 分钟内响应率、企微添加率、视频触达率已记录</li>
+<li>客户需求档案完整（区位/预算/户型/用途/偏好），匹配房源有对应视频</li>
+<li>带看前中后动作齐全，售后与转介绍动作已执行</li>
+<li>外网分发（视频号/小红书）已完成，素材复用不违反原创规则</li>
+</ul>
+
+<h3>3.7 常见错误与优化</h3>
+<div class="tw"><table>
+<thead><tr><th>错误</th><th>风险</th><th>优化方法</th></tr></thead>
+<tbody>
+<tr><td>三个月没成交就放弃</td><td>前期无成交是常态，中断则前功尽弃</td><td>以「有商机」为正反馈；坚持到半年门槛</td></tr>
+<tr><td>把客户咨询的楼盘直接当唯一答案</td><td>错配导致流失</td><td>深挖需求后推荐更匹配的同类盘并发送对应视频</td></tr>
+<tr><td>只追爆款、网红化炫技</td><td>专业深度不足，信任建立慢</td><td>用客观优缺点 + 购买建议建立专业人设</td></tr>
+<tr><td>纯量堆砌、一稿多拍</td><td>重复违规，标签回收甚至关黑</td><td>差异化角度 + 30 天规则 + 原创实拍</td></tr>
+<tr><td>删除驳回视频后重传新文件</td><td>消耗当月发布名额（删除重传计次）</td><td>优先「修改重提」不计次；非必要不删除</td></tr>
+<tr><td>商机响应慢、挑客户</td><td>转化率骤降</td><td>第一时间优先响应，不挑商机，双渠道持续触达</td></tr>
+<tr><td>只做站内不分发</td><td>流量入口单一</td><td>同步视频号/小红书，站内外联动</td></tr>
+<tr><td>成交提报口径不清</td><td>丢贝壳币奖励</td><td>核对咨询手机号与成交手机号，不一致立即自主提报</td></tr>
+<tr><td>头像/私信留手机号引流</td><td>账号行为违规</td><td>留资走官方组件，用价值包替代直接联系方式</td></tr>
+<tr><td>断更、只发团建开会内容</td><td>平台不愿推流，内容拍给同行看</td><td>至少两天一发、穿插非房源内容；每条自问「跟我的客户有什么关系」</td></tr>
+</tbody></table></div>
+<p class="sub">来源：<span class="src">[C01-03AGC实战之路2]</span><span class="src">[C05-03方法篇]</span><span class="src">[D1-§九-定级条件]</span><span class="src">[Q1-成交提报]</span><span class="src">[K2-三大必踩坑]</span></p>
+<div class="tip"><strong>高手阶段一句话：</strong>先让系统认识你（等级与质量标签），再让客户找到你（展位与视频），最后让客户信任你（专业内容与持续触达）。<span class="src">[C05-03方法篇]</span><span class="src">[C01-01导入]</span></div>
+</section>
+
+<section id="publish">
+<h2>4 · 发布与绑定标准作业流程（全阶段通用）</h2>
+
+<figure>
+<svg viewBox="0 0 980 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="AGC视频手机端与电脑端发布流程">
+<text x="490" y="28" text-anchor="middle" font-size="17" font-weight="700" fill="#1f2328">发布双通道 · 手机端 9 步 / 电脑端 4 步</text>
+<rect x="8" y="45" width="964" height="88" rx="10" fill="#e6f1fb" stroke="#185fa5" stroke-width="2"/>
+<text x="26" y="72" font-size="13.5" font-weight="700" fill="#185fa5">手机端（Link/A+）</text>
+<text x="26" y="98" font-size="12.5" fill="#1f2328">①进入房源页 ②下滑找入口 ③选贝壳号 ④点上传视频 ⑤选房源发布</text>
+<text x="26" y="120" font-size="12.5" fill="#1f2328">⑥上传视频 ⑦填标题做封面 ⑧下一步检查封面 ⑨发布（5分钟后可查）</text>
+<rect x="640" y="48" width="320" height="34" rx="8" fill="#fff" stroke="#185fa5"/>
+<text x="800" y="70" text-anchor="middle" font-size="12.5" fill="#a32d2d">单房源最多 3 条，超过入口关闭</text>
+<rect x="8" y="143" width="964" height="88" rx="10" fill="#e1f5ee" stroke="#0f6e56" stroke-width="2"/>
+<text x="26" y="170" font-size="13.5" font-weight="700" fill="#0f6e56">电脑端（Chrome 登录 kol.ke.com）</text>
+<text x="26" y="196" font-size="12.5" fill="#1f2328">①先查楼盘流量与覆盖条数 ②新视频管理→经纪人视频→发布视频→发布其他视频</text>
+<text x="26" y="218" font-size="12.5" fill="#1f2328">③一级默认经纪人视频、二级默认探房类；上传 mp4≤1G、标题≤20字 ④关联项目：单盘绑名称/房源绑编号/多盘依次绑定</text>
+</svg>
+<figcaption>图 6 · 手机端与电脑端发布流程对比<span class="src">[D1-§六-手机端]</span><span class="src">[D1-§六-电脑端]</span></figcaption>
+</figure>
+
+<h3>手机端（Link/A+）</h3>
+<ol class="steps">
+<li>进入任一二手房房源页 → 下滑找到「AGC视频」入口 → 点击「立即参与」（蓝色按钮可拍、灰色不可拍）。<span class="src">[D1-§六-手机端]</span></li>
+<li>选择已注册贝壳号 → 点击「上传视频」 → 从房源列表选择对应房源/小区/楼盘。<span class="src">[D1-§六-手机端]</span></li>
+<li>上传视频文件 → 填写标题（≤20 字符）→ 制作封面 → 点击下一步检查封面 → 发布。<span class="src">[D1-§六-手机端]</span></li>
+<li>约 5 分钟后可在「已上传视频」中查看。一套二手房源手机端最多上传 3 条，超过入口隐藏；电脑端不限。<span class="src">[D1-§六-手机端]</span><span class="src">[Q1-视频发布]</span></li>
+</ol>
+<h3>电脑端（Chrome 登录 <code>kol.ke.com</code>）</h3>
+<ol class="steps">
+<li>拍摄前先查楼盘流量与在线覆盖条数，优先选择「中高流量、视频少」的楼盘。<span class="src">[D1-§六-电脑端]</span></li>
+<li>路径：<code>新视频管理 → 经纪人视频 → 发布视频 → 发布其他视频</code>；必须从该路径发布才有奖励与商机展位。<span class="src">[D1-§六-电脑端]</span><span class="src">[Q1-视频发布]</span></li>
+<li>一级分类默认「经纪人视频」，二级分类默认「探房类视频」；上传 mp4（≤1G）、标题 ≤20 字符。<span class="src">[D1-§六-电脑端]</span></li>
+<li>关联项目：单新房/二手小区绑定对应名称；单房源输入房源编号；多盘对比 1 条视频依次绑定多个项目名称。<strong>三类必须绑定，不能多绑、不能错绑。</strong><span class="src">[D1-§六-易错点]</span></li>
+</ol>
+<div class="warn"><strong>高频故障与处理：</strong>转码卡住多因 QQ/微信直接传视频被二次加码 → 压缩成 zip/rar 传输后解压再传，或用企微传输；超过 1G 需重剪；转码超 1 小时删记录重建。视频上线后无法自行修改，需联系城市运营驳回。<span class="src">[Q1-视频上传]</span><span class="src">[Q1-视频修改]</span></div>
+
+<h3>罚则与重复视频处罚（重点补充）</h3>
+<div class="tw"><table>
+<thead><tr><th style="width:22%">违规类型</th><th>处罚</th><th>来源</th></tr></thead>
+<tbody>
+<tr><td>一视频发多套房源 / 多账号</td><td>一经投诉，视频下线 + 关闭账号权限 1 个月</td><td><span class="src">[D1-§七-二手房源规则]</span></td></tr>
+<tr><td>多次绑定错误房源</td><td>维护人/业主投诉超 3 次，视频下线 + 关闭账号权限 1 个月</td><td><span class="src">[D1-§七-二手房源规则]</span></td></tr>
+<tr><td>重复上传霸占展位 / 跨项目滥用</td><td>每个内容仅保留 1 条，其余下线；每月底排查</td><td><span class="src">[D1-§七-重复视频违规]</span></td></tr>
+<tr><td>重复超 10 次</td><td>首次关黑 1 个月且 3 个月内不得参与集团荣誉评选；二次永久关黑</td><td><span class="src">[D1-§七-重复视频违规]</span></td></tr>
+<tr><td>重复上传被查</td><td>当月贝壳币奖励清零（规定 2025-03-14 生效）</td><td><span class="src">[D1-§七-重复视频违规]</span></td></tr>
+<tr><td>上传他人视频 / 下载混剪他人视频</td><td>账号永久关黑，违规视频下线</td><td><span class="src">[D1-§七-恶意抢占展位]</span></td></tr>
+</tbody></table></div>
+
+<h3>审核标签对照（被驳回时按此定位）</h3>
+<div class="tw"><table>
+<thead><tr><th>标签</th><th>原因</th><th>修正动作</th></tr></thead>
+<tbody>
+<tr><td>声音不清晰</td><td>收音差 / 背景音乐过大 / 环境嘈杂</td><td>戴收音麦并靠近声源、降低 BGM、加降噪</td></tr>
+<tr><td>轻度模糊 / 轻度抖动</td><td>画质差、手持晃动</td><td>1080p 拍摄、云台或三脚架、后置摄像头缓慢运镜</td></tr>
+<tr><td>人脸占比异常</td><td>镜头离人太近/太远</td><td>镜头与人保持 1.5m 以上，后置摄像头纳入更多环境</td></tr>
+<tr><td>封面待优化</td><td>清晰度/亮度/色调/相关性差、错别字、卖点模糊、人像遮挡</td><td>用系统模板、实拍背景、无遮挡人像、突出差异化卖点</td></tr>
+<tr><td>开头低质 / 结尾低质</td><td>自我介绍开头、前2s静止照片、戛然而止</td><td>用项目亮点/疑问句/对话开头；结尾补总结与购买建议</td></tr>
+<tr><td>内容轻微失衡</td><td>场景少、拖沓念稿、信息量低</td><td>增加实景与信息点，按章节打点</td></tr>
+<tr><td>字幕低质 / 含无关 Logo</td><td>错别字、语气词、缺失、花哨特效；器材/美颜/剪辑软件/其他平台 Logo</td><td>简洁描边字幕、核全文案；原相机拍摄、避开第三方标识</td></tr>
+<tr><td>画面分割</td><td>分屏/画中画</td><td>避免前后摄像头同时录制</td></tr>
+<tr><td>房源介绍 &gt;50%</td><td>内容实为房源视频但绑了小区</td><td>改绑「二手房源」并输入房源编码</td></tr>
+<tr><td>近 30 天已发布</td><td>同小区/楼盘/房源 30 天内同一人只能发 1 条</td><td>改选房源编码或从其他入口发布</td></tr>
+</tbody></table></div>
+<p class="sub">来源：<span class="src">[D1-§四-优选视频五大方面]</span><span class="src">[D1-§五-硬伤总结]</span><span class="src">[Q1-视频审核]</span></p>
+</section>
+
+<section id="data">
+<h2>5 · 数据基准与等级运营</h2>
+<h3>榜单分层实测（1000 名经纪人，2026 年 1–11 月）</h3>
+
+<figure>
+<svg viewBox="0 0 980 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="上线视频条数与有成交人数占比的关系柱状图">
+<text x="490" y="28" text-anchor="middle" font-size="17" font-weight="700" fill="#1f2328">上线视频越多，有成交人数占比越高（1000 人实测）</text>
+<line x1="70" y1="250" x2="950" y2="250" stroke="#9aa4b2" stroke-width="1.5"/>
+<line x1="70" y1="60" x2="70" y2="250" stroke="#9aa4b2" stroke-width="1.5"/>
+<text x="60" y="64" text-anchor="end" font-size="11" fill="#6b7280">35%</text>
+<text x="60" y="160" text-anchor="end" font-size="11" fill="#6b7280">17%</text>
+<text x="60" y="254" text-anchor="end" font-size="11" fill="#6b7280">0%</text>
+<rect x="100" y="248" width="110" height="2" fill="#c9d2dc"/>
+<text x="155" y="240" text-anchor="middle" font-size="12" font-weight="600" fill="#5f6672">0%</text>
+<text x="155" y="268" text-anchor="middle" font-size="12" fill="#1f2328">0 条</text>
+<rect x="245" y="218" width="110" height="32" fill="#9dbcd8"/>
+<text x="300" y="210" text-anchor="middle" font-size="12" font-weight="600" fill="#185fa5">5.3%</text>
+<text x="300" y="268" text-anchor="middle" font-size="12" fill="#1f2328">1–10 条</text>
+<rect x="390" y="197" width="110" height="53" fill="#7ba7d0"/>
+<text x="445" y="189" text-anchor="middle" font-size="12" font-weight="600" fill="#185fa5">8.8%</text>
+<text x="445" y="268" text-anchor="middle" font-size="12" fill="#1f2328">11–50 条</text>
+<rect x="535" y="74" width="110" height="176" fill="#4a86bd"/>
+<text x="590" y="66" text-anchor="middle" font-size="12" font-weight="600" fill="#185fa5">28.9%</text>
+<text x="590" y="268" text-anchor="middle" font-size="12" fill="#1f2328">51–100 条</text>
+<rect x="680" y="77" width="110" height="173" fill="#4a86bd"/>
+<text x="735" y="69" text-anchor="middle" font-size="12" font-weight="600" fill="#185fa5">28.4%</text>
+<text x="735" y="268" text-anchor="middle" font-size="12" fill="#1f2328">101–200 条</text>
+<rect x="825" y="41" width="110" height="209" fill="#185fa5"/>
+<text x="880" y="33" text-anchor="middle" font-size="12" font-weight="600" fill="#185fa5">34.3%</text>
+<text x="880" y="268" text-anchor="middle" font-size="12" fill="#1f2328">≥201 条</text>
+<text x="490" y="294" text-anchor="middle" font-size="11.5" fill="#6b7280">柱状高度 = 有成交人数占比；0 条组 344 人全部无成交，≥201 条组 35 人中 34.3% 有成交</text>
+</svg>
+<figcaption>图 7 · 上线视频量与成交占比（榜单实测）<span class="src">[T1-1000行统计]</span></figcaption>
+</figure>
+
+<div class="tw"><table>
+<thead><tr><th>上线视频</th><th>人数</th><th>平均商机</th><th>平均成交</th><th>有成交人数占比</th></tr></thead>
+<tbody>
+<tr><td>0 条</td><td>344</td><td>0.4</td><td>0</td><td>0%</td></tr>
+<tr><td>1–10 条</td><td>263</td><td>6.8</td><td>0.06</td><td>5.3%</td></tr>
+<tr><td>11–50 条</td><td>215</td><td>19.5</td><td>0.11</td><td>8.8%</td></tr>
+<tr><td>51–100 条</td><td>76</td><td>60.2</td><td>0.41</td><td>28.9%</td></tr>
+<tr><td>101–200 条</td><td>67</td><td>91.9</td><td>0.40</td><td>28.4%</td></tr>
+<tr><td>≥201 条</td><td>35</td><td>279.1</td><td>1.11</td><td>34.3%</td></tr>
+</tbody></table></div>
+<p class="sub">来源：<span class="src">[T1-经纪人榜单1-11月/1000行统计]</span></p>
+<h3>榜单指标口径（自查表）</h3>
+<ul>
+<li>排名按「上线视频」降序；优选率=优选视频÷上线视频；精品率=精品视频÷上线视频；不合格率=(上线−优选−精品)÷上线；成交比=商机量÷成交量（表头注明 2 单及以上平均 78:1，实测 77.64:1）。<span class="src">[T1-表头A1:N1]</span></li>
+<li>标杆案例：亓文涛 623 条上线 / 531 精品 / 85.23% 精品率 / 11 单；王旭敏 645 / 488 / 75.66% / 7 单；苏得瑞 531 / 432 / 81.36%；栾劲龙 462 / 382 / 82.68%。<span class="src">[T1-第2至5行]</span></li>
+<li>数据质量提示：优选率 &gt;100% 的 10 行、三率空白的 344 行（零上线视频）为原始数据口径问题，引用时须注意。<span class="src">[T1-统计核验]</span></li>
+</ul>
+<h3>创作者等级与保级</h3>
+<ul>
+<li>等级序列：金牌创作者（A级）&gt; 优选创作者（B级）&gt; 内容创作者（C级）&gt; 未评级；视频等级：精品 / 优选 / 合格 / 不合格。详情页头部排序以「视频质量等级 + 创作者等级」为主，时效与消费数据为次。<span class="src">[D1-§八-排序规则]</span><span class="src">[D1-§九-定级条件]</span></li>
+<li>权益差异：金牌免审 + 流量加权 + 外标签；优选优先审核 + 权益标签；内容创作者常规审核。<span class="src">[D1-§九-权益]</span></li>
+<li>金牌自提报基础条件：当前为优选创作者、历史累计上线 ≥10 条、当月上线 ≥3 条；每月仅提报 1 次（全月可提报）。优选为平台统一评级，自行提报无效；结果次月 1–10 日产生、10 日前后公布。<span class="src">[D1-§九-创作者等级]</span><span class="src">[N1-创作者标签]</span></li>
+<li>保级：标签有效期 1 个月，当月上线 3 条即可维持；未达标或出现低质、重复素材、反复不过审将降为内容创作者。<span class="src">[N1-如何维持]</span></li>
+<li>次数规则：修改重提不计次、删除重传计次、下线不返还次数；每月次数次月 1 日 0 点重置。<span class="src">[D1-§九-定级条件]</span></li>
+<li>展位容量：新盘/二手小区详情页头部「探房」最多 50 条；二手房源详情页最多 20 条。<span class="src">[D1-§八-展位数量]</span></li>
+</ul>
+
+<h3>2026 年 7 月拍摄激励政策（金额表）</h3>
+<div class="tw"><table>
+<thead><tr><th style="width:14%">激励范围</th><th>规则</th><th style="width:22%">任务类型</th><th style="width:12%">奖励</th></tr></thead>
+<tbody>
+<tr><td rowspan="4">集团激励<br>（上限 1000 币）</td><td>① 目标盘优选 0 覆盖：集团目标盘当月上线前 2 条且为优选（每周二更新，以 7/31 质量标签为准）</td><td>二手小区视频</td><td>20 币/条</td></tr>
+<tr><td>同上</td><td>新房楼盘视频</td><td>10 币/条</td></tr>
+<tr><td>② 精品视频奖励：限金牌创作者（含当月新晋升，以 7/31 数据为准）</td><td>二手小区/新房楼盘</td><td>10 币/条</td></tr>
+<tr><td>同上</td><td>房源视频</td><td>5 币/条</td></tr>
+<tr><td>额外冲量奖</td><td>③ 当月累计获得集团目标盘覆盖激励的视频 ≥10 条</td><td>—</td><td>额外 300 币</td></tr>
+<tr><td rowspan="2">城市激励<br>（上限 1000 币）</td><td>城市目标盘单盘视频且为优选（房源视频不做激励）</td><td>二手小区/新房单盘</td><td>20 币/条</td></tr>
+<tr><td>美好家目标房源：每周五下发明细，上线后 2 周内完成且为优选/精品</td><td>房源视频</td><td>10 币/条</td></tr>
+</tbody></table></div>
+<p class="sub">来源：<span class="src">[D1-§九-拍摄激励（2026年7月）]</span>　注：激励政策按月更新，以当月城市 AGC 群发布为准。</p>
+</section>
+
+<section id="course">
+<h2>6 · 官方进阶课程路径（AGC 短视频全域掘金实战营 · 共 8 堂）</h2>
+<p class="sub">PDF §十一 给出的官方学习路径：从产品认知、规则解读到脚本设计、拍摄剪辑，共 8 堂课，与 IMA 知识库「AGC课程13」互为补充。</p>
+
+<figure>
+<svg viewBox="0 0 980 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="AGC全域掘金实战营8堂课学习路径">
+<text x="490" y="28" text-anchor="middle" font-size="17" font-weight="700" fill="#1f2328">AGC 短视频全域掘金实战营 · 8 堂课路径</text>
+<rect x="8" y="48" width="310" height="80" rx="10" fill="#e6f1fb" stroke="#185fa5" stroke-width="2"/>
+<text x="24" y="74" font-size="13" font-weight="700" fill="#185fa5">【认知与定位】</text>
+<text x="24" y="98" font-size="12.5" fill="#1f2328">①《AGC认知突围｜标杆破局密码》</text>
+<text x="24" y="118" font-size="12.5" fill="#1f2328">②《爆款账号从0-1炼成术》</text>
+<text x="24" y="137" font-size="12" fill="#5f6672">③《从合格到精品：AGC创作规则》</text>
+<rect x="335" y="48" width="310" height="80" rx="10" fill="#e1f5ee" stroke="#0f6e56" stroke-width="2"/>
+<text x="351" y="74" font-size="13" font-weight="700" fill="#0f6e56">【脚本与选题】</text>
+<text x="351" y="98" font-size="12.5" fill="#1f2328">④《爆款脚本设计指南》三段式公式</text>
+<text x="351" y="118" font-size="12.5" fill="#1f2328">⑦《AGC爆款双引擎：选题及内容解读秘籍》</text>
+<text x="351" y="138" font-size="12" fill="#5f6672">针对客户群体选题 + 案例拆解</text>
+<rect x="662" y="48" width="310" height="80" rx="10" fill="#faeeda" stroke="#854f0b" stroke-width="2"/>
+<text x="678" y="74" font-size="13" font-weight="700" fill="#854f0b">【拍摄与剪辑】</text>
+<text x="678" y="98" font-size="12.5" fill="#1f2328">⑤《手机拍摄必学：小白避坑，高效出片》</text>
+<text x="678" y="118" font-size="12.5" fill="#1f2328">⑥《手机剪辑必学：光影魔术手》</text>
+<text x="678" y="138" font-size="12" fill="#5f6672">⑧《高阶拍剪实战：创影级视频促成交》</text>
+<rect x="8" y="148" width="964" height="80" rx="10" fill="#fcebeb" stroke="#a32d2d" stroke-width="2"/>
+<text x="24" y="174" font-size="13" font-weight="700" fill="#a32d2d">【本学习路径的对应关系】</text>
+<text x="24" y="198" font-size="12.5" fill="#1f2328">入门阶段 ≈ ①②③⑤　进阶阶段 ≈ ④⑥⑦　高手阶段 ≈ ⑧ + C08月月有成交 + C13高效转化客户</text>
+<text x="24" y="218" font-size="12.5" fill="#5f6672">建议：按 ①→⑧ 顺序学习，每学完一堂立刻拍 1 条对应类型的视频验证，不要只学不拍</text>
+<rect x="8" y="248" width="964" height="66" rx="10" fill="#f3f0fa" stroke="#6f42a8" stroke-width="2"/>
+<text x="24" y="274" font-size="13" font-weight="700" fill="#6f42a8">【PDF §十 精品案例】</text>
+<text x="24" y="298" font-size="12.5" fill="#1f2328">首批 10 个平台精选高质量 AGC 账号作品解析，多维度创作理念可借鉴；后续持续更新，关注城市 AGC 群通知</text>
+</svg>
+<figcaption>图 8 · 官方 8 堂课进阶路径与三阶段对应关系<span class="src">[D1-§十一-更多AGC进阶课程]</span><span class="src">[D1-§十-精品视频案例分享]</span></figcaption>
+</figure>
+
+<div class="tw"><table>
+<thead><tr><th style="width:16%">课程模块</th><th>官方课程</th><th>对应本路径</th></tr></thead>
+<tbody>
+<tr><td>产品认知</td><td>《AGC认知突围｜标杆破局密码》《AGC爆款账号从0-1炼成术》</td><td>入门 1.1 核心概念、进阶 2.1 选盘策略</td></tr>
+<tr><td>规则解读</td><td>《从合格到精品：AGC创作规则》</td><td>红线速查 0.1、入门 1.4 章节清单</td></tr>
+<tr><td>脚本设计</td><td>《爆款脚本设计指南》（三段式公式）、《AGC爆款双引擎：选题及内容解读秘籍》</td><td>进阶 2.1 四步法、2.3 三段式结构</td></tr>
+<tr><td>拍摄剪辑</td><td>《手机拍摄必学：小白避坑高效出片》《手机剪辑必学：光影魔术手》《高阶拍剪实战：创影级视频促成交》</td><td>入门 1.4b、进阶 2.3/2.5、高手 3.3</td></tr>
+</tbody></table></div>
+
+<h3>PDF §十三 常用表格汇总（官方配套工具）</h3>
+<ul>
+<li>经纪人视频规则</li>
+<li>AGC视频下线 + 投诉记录表</li>
+<li>贝壳号 ID 及创作者等级查询表</li>
+<li>经纪人或城市填——线下确认成交信息收集</li>
+<li>AGC视频常见驳回类型及敏感词表</li>
+</ul>
+<p class="sub">来源：<span class="src">[D1-§十三-常用表格汇总]</span>　另：PDF 卷首提供两场培训回放入口（AGC视频产品介绍 6 月版、2026.3 质量等级及创作培训），需要时找城市 AGC 对接人索取。</p>
+</section>
+
+<section id="source">
+<h2>7 · 来源索引</h2>
+<div class="tw"><table>
+<thead><tr><th style="width:12%">代号</th><th>来源</th><th>用途</th></tr></thead>
+<tbody>
+<tr><td>D1</td><td><strong>本地 PDF：F:\AGC视频你需要知道的那些事儿.pdf（21 页，已全文逐段读取）</strong>——企业微信文档下载版；卷首「严守底线 规范创作」重要提示 + §一–§十三</td><td>定义、展位、引流数据、审核标准、内容框架、优选五大方面、硬伤总结、敏感词库、发布流程、罚则、等级与次数规则、激励、课程路径、常用表格</td></tr>
+<tr><td>Q1</td><td>IMA《AGC视频常见问题Q&A.xlsx》</td><td>封面、驳回、转码、30 天规则、成交提报、横竖屏、权限</td></tr>
+<tr><td>T1</td><td>本地《AGC经纪人完整榜单_2026-1-11.xlsx》/「经纪人榜单1-11月」</td><td>指标口径、分层基准、标杆案例</td></tr>
+<tr><td>C01–C13</td><td>IMA「贝经学堂+私人房产学院」→「AGC课程13」13 门课程逐字稿：C01 认知突围｜标杆破局密码；C02 爆款账号从0-1炼成术；C03 全国新人培训；C04 爆款双引擎选题及内容解读；C05 爆款短视频解锁AGC高商机（含导入/认知篇/方法篇/实战篇）；C06 从合格到精品_AGC创作规则；C07 入门课—AGC视频全面了解；C08 如何月月有成交；C09 如何拍探盘短视频；C10 培训课—AGC视频流程梳理；C11 技能课—AGC视频剪映教学；C12 3件设备搞定拍摄；C13 如何高效转化客户</td><td>认知、账号定位、规则、拍摄、脚本、精品创作、剪映、设备、转化</td></tr>
+<tr><td>K1 / K2</td><td>IMA《手机拍摄必学：小白避坑高效出片》《他明明刷到了我的视频，怎么划走了》等配套拍摄课</td><td>拍摄前五项确认、构图机位、基础运镜、自检清单、三大必踩坑</td></tr>
+<tr><td>K3 / K4</td><td>IMA《05客户跟进_如何高效转化潜在客户》《商机转化/客源转化-从需求洞察到高效成交》</td><td>客户分层、需求挖掘、带看与售后、CPT 响应</td></tr>
+<tr><td>N1</td><td>IMA 图片笔记《做好以下十点，成为优选创作者的概率更高》</td><td>优选十点、等级保级</td></tr>
+<tr><td>N2</td><td>IMA 图片笔记《AGC高分基本框架》By 曾国强</td><td>内容线、画面与表达要素</td></tr>
+</tbody></table></div>
+<div class="note"><strong>修订记录（2026-12-03）：</strong>依据用户提供的 PDF 逐段比对，新增/修正 8 处：①卷首隐私与市场言论红线；②2024.10 引流数据 27%/37%；③新盘 8 类、多盘 7 类章节完整清单；④2026 A/B 类敏感词完整词库；⑤优选视频五大方面与 16 标签；⑥硬伤总结表；⑦创作者发布次数三条规则；⑧7 月激励金额表 + 官方 8 堂课路径 + 重复视频处罚细则。新增 8 张矢量信息图。取证限制：企业微信在线文档仍需企业身份登录，以 PDF 为第一来源；PDF 中 OCR 识别误差处已在正文标注（新盘第 7 类章节）。</div>
+</section>
+
+<footer>AGC拍摄从入门到高手 · 保姆级学习路径 · PDF 逐段比对修订版 · 依据 2026-12-03 可取到的材料编制；规则以贝壳平台最新官方口径为准。</footer>
+</div>
+</body>
+</html>
